@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7357ff">
+  <title>Picnic Pals · 英语角色任务剧场</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <section id="startScreen" class="screen start-screen" aria-labelledby="gameTitle">
+      <div class="start-decoration cloud cloud-one"></div>
+      <div class="start-decoration cloud cloud-two"></div>
+      <div class="start-copy">
+        <p class="eyebrow">ENGLISH LISTENING ADVENTURE</p>
+        <h1 id="gameTitle">Picnic <span>Pals!</span></h1>
+        <p class="start-subtitle">听懂小伙伴的需求，把正确的食物送给他们，完成一场热闹的野餐！</p>
+        <div class="how-to-play">
+          <div><span>👂</span><b>听需求</b><small>自动播放英语</small></div>
+          <div><span>🖐️</span><b>送物品</b><small>拖拽或点击选择</small></div>
+          <div><span>⭐</span><b>赢星星</b><small>快速连击得高分</small></div>
+        </div>
+        <div class="start-actions">
+          <button id="startButton" class="primary-button big-button" type="button">开始冒险 <span>→</span></button>
+          <button id="soundToggle" class="icon-button sound-toggle" type="button" aria-pressed="true"><span aria-hidden="true">🔊</span> 声音开启</button>
+        </div>
+      </div>
+      <div class="start-characters" aria-hidden="true">
+        <div class="hero-person hero-mia"><span class="hero-face">👧🏽</span><span class="hero-body">🌻</span></div>
+        <div class="hero-person hero-leo"><span class="hero-face">👦🏻</span><span class="hero-body">🧢</span></div>
+        <div class="picnic-basket">🧺<span>🥪</span><span>🍎</span><span>🧃</span></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden" aria-label="游戏区域">
+      <header class="game-header">
+        <div class="brand-mini"><span>🧺</span><strong>Picnic Pals</strong></div>
+        <div class="hud">
+          <div id="timerBox" class="hud-pill timer-pill" aria-live="polite"><span>⏱</span><b id="timeValue">练习</b></div>
+          <div class="hud-pill"><span>⭐</span><b id="scoreValue">0</b><small>/ 750</small></div>
+          <div id="comboBox" class="hud-pill combo-pill"><span>🔥</span><b id="comboValue">0</b><small>COMBO</small></div>
+        </div>
+        <button id="pauseButton" class="round-button" type="button" aria-label="暂停游戏">Ⅱ</button>
+      </header>
+
+      <div class="progress-track" aria-label="答题进度"><div id="progressFill"></div></div>
+
+      <div id="tutorialBadge" class="tutorial-badge hidden" role="status">
+        <span class="tutorial-badge-icon">🎓</span>
+        <span><strong>教学关</strong><small>跟随提示练习 · 本关不计时、不计分</small></span>
+      </div>
+
+      <div class="game-layout">
+        <section class="scene-panel" aria-label="野餐角色场景">
+          <div class="scene-sun">☀️</div>
+          <div class="scene-cloud cloud-a"></div>
+          <div class="scene-cloud cloud-b"></div>
+          <div class="hills hill-back"></div>
+          <div class="hills hill-front"></div>
+          <div class="tree"><span>🌳</span></div>
+          <div id="characters" class="characters"></div>
+          <div class="picnic-rug"><span>🧺</span></div>
+          <div id="dropHint" class="drop-hint">把物品拖给正在说话的人</div>
+        </section>
+
+        <aside class="challenge-panel">
+          <div class="round-meta">
+            <span id="roundLabel">教学关</span>
+            <span id="firstTryBadge">首次答对 + 速度奖励</span>
+          </div>
+          <div id="speechCard" class="speech-card" aria-live="polite">
+            <div id="speakerAvatar" class="speaker-avatar">👧🏽</div>
+            <div class="speech-content">
+              <div class="speaker-line"><strong id="speakerName">Mia</strong><div id="soundWave" class="sound-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+              <p id="subtitle">Listen carefully…</p>
+            </div>
+          </div>
+          <div class="prompt-controls">
+            <button id="replayButton" class="secondary-button" type="button">🔊 再听一次</button>
+            <button id="subtitleButton" class="secondary-button" type="button" aria-pressed="false">CC 字幕关</button>
+          </div>
+          <p id="choiceTitle" class="choice-title">选择正确的物品</p>
+          <div id="options" class="options-grid" aria-label="物品选项"></div>
+          <div id="grammarPanel" class="grammar-panel hidden" aria-label="句型填空">
+            <p id="grammarSentence" class="grammar-sentence"></p>
+            <div id="grammarOptions" class="grammar-options"></div>
+          </div>
+          <p id="interactionTip" class="interaction-tip">拖动物品，或先点物品再点人物</p>
+        </aside>
+      </div>
+
+      <div id="feedbackToast" class="feedback-toast" aria-live="assertive"></div>
+
+      <div id="pauseOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="pause-card">
+          <div class="pause-icon">⏸</div>
+          <h2 id="pauseTitle">休息一下</h2>
+          <p>倒计时、语音和游戏动画都已暂停。</p>
+          <button id="resumeButton" class="primary-button" type="button">继续游戏</button>
+          <button id="pauseHomeButton" class="text-button" type="button">返回首页</button>
+        </div>
+      </div>
+
+      <div id="countdownOverlay" class="countdown-overlay hidden" aria-live="assertive"><span id="countdownValue">3</span></div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen hidden" aria-labelledby="resultTitle">
+      <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+      <div id="resultCard" class="result-card">
+        <p id="resultEyebrow" class="eyebrow">PICNIC COMPLETE!</p>
+        <div id="resultMascot" class="result-mascot">🥳</div>
+        <h2 id="resultTitle">太棒了，任务完成！</h2>
+        <div id="stars" class="result-stars" aria-label="星级评价">☆☆☆</div>
+        <div class="score-main"><span id="finalScore">0</span><small>/ 750</small></div>
+        <p id="scoreReference" class="score-reference">三星目标：1275分</p>
+        <div class="stats-grid">
+          <div><span>🎯</span><b id="accuracyStat">0%</b><small>首次正确率</small></div>
+          <div><span>⚡</span><b id="speedStat">0s</b><small>平均反应</small></div>
+          <div><span>🔥</span><b id="comboStat">0</b><small>最高连击</small></div>
+        </div>
+        <div id="resultActions" class="result-actions">
+          <button id="replayGameButton" class="primary-button" type="button">再玩一次</button>
+          <button id="reviewButton" class="secondary-button" type="button">复习错题</button>
+          <button id="homeButton" class="text-button" type="button">返回首页</button>
+        </div>
+        <div id="reviewPanel" class="review-panel hidden">
+          <div class="review-heading"><h3>错题复习</h3><button id="closeReviewButton" class="round-button small" type="button" aria-label="关闭错题复习">×</button></div>
+          <div id="reviewList" class="review-list"></div>
+          <button id="backToResultButton" class="secondary-button" type="button">返回成绩</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
